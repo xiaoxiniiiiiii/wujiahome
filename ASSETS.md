@@ -3,7 +3,7 @@
 使用 **imagegen 技能的内置 image_gen 工具**。没有用 Python 绘图。项目引用本地 WebP，不使用远程图片热链接。
 
 - 横幅：`public/assets/hero.webp`
-- 80 张商品图：`public/assets/products/*.webp`，包括 9 张以商品名称命名的替换图。
+- 100 张商品图：`public/assets/products/*.webp`，包括 9 张替换图和 20 张家具新品图。
 - 商品名称和图片映射：`src/catalog.js`
 
 ## 共用提示词
@@ -33,3 +33,13 @@ Photorealistic studio product photography, soft daylight, plain warm off-white b
 ## 横幅提示词
 
 Photorealistic wide 2:1 editorial home furnishings photograph. Warm ivory wall and light oak floor; cream sofa, sage cushion, cream throw, oval oak coffee table and ceramic vase with green branches on the right half. Left half is empty wall and floor with generous negative space for website text. Soft natural daylight, cozy modern room, tactile materials. No people, logos, brands, lettering, watermark, gradient or graphic overlays.
+
+## 20 款家具新品
+
+每件家具使用内置 imagegen 单独生成，最终文件为 `public/assets/products/furniture-*.webp`。商品信息和对应的具体生成描述保存在 `src/furniture.js`。
+
+共用提示词：Use case: product-mockup. One standalone ecommerce furniture photograph of [subject]. Complete furniture centered and fully visible with 15 percent blank margins, three-quarter front view. Plain warm off-white solid studio backdrop and floor, soft realistic daylight, accurate construction and tactile materials. Square composition. Only the specified furniture, with empty surfaces and shelves. No room scene, other products, props, people, decorative throws, towels, brands, lettering, labels, logos, watermarks or graphic gradients.
+
+具体主题分别为：灰色软包大床架（不含床垫）、五抽斗柜、奶油色休闲椅、双抽书桌、双门储物柜、六格书柜、玄关长条桌、翻盖储物箱、圆形茶几、双件套嵌套边桌、电视柜、五层展示架、四人餐桌（仅桌）、双把软包餐椅、厨房岛台推车、餐边柜、浴室洗手柜柜体（不含台盆台面）、浴室高柜、竹制浴室凳和壁挂浴室柜。
+
+新增商品初始价格为 $129–$449，均在要求的 $100–$500 内。所有图片需要保持独立、无文字、无品牌；图片用于展示，不是实物规格认证。

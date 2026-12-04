@@ -1,7 +1,7 @@
 {
   "source": "Built-in imagegen; unbranded product photography",
   "format": "webp",
-  "count": 80,
+  "count": 100,
   "categories": [
     "bedding",
     "organization",
@@ -19,5 +19,27 @@
     "bathroom-5": "brass-shower-caddy",
     "bathroom-6": "pedal-waste-bin",
     "bathroom-7": "bamboo-bath-tray"
-  }
+  },
+  "furniture": [
+    "furniture-platform-bed",
+    "furniture-five-drawer-dresser",
+    "furniture-accent-chair",
+    "furniture-writing-desk",
+    "furniture-storage-cabinet",
+    "furniture-cube-bookcase",
+    "furniture-console-table",
+    "furniture-storage-chest",
+    "furniture-round-coffee-table",
+    "furniture-nesting-tables",
+    "furniture-media-console",
+    "furniture-display-shelf",
+    "furniture-dining-table",
+    "furniture-dining-chairs",
+    "furniture-kitchen-island",
+    "furniture-dining-sideboard",
+    "furniture-vanity-cabinet",
+    "furniture-tall-bath-cabinet",
+    "furniture-bamboo-bench",
+    "furniture-wall-bath-cabinet"
+  ]
 }
