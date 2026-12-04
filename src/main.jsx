@@ -1,7 +1,7 @@
 import React,{useState,useEffect,useMemo} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Search,ShoppingBag,Heart,User,ChevronDown,ChevronRight,ArrowRight,ArrowLeft,Plus,Minus,X,Menu,Truck,PackageCheck,ShieldCheck,Headphones,Star,BedDouble,Boxes,Lamp,Utensils,Bath,Check,Trash2,CreditCard,LogOut,Settings,SlidersHorizontal,CheckCircle2,MapPin,Mail,Lock,RefreshCw} from 'lucide-react';
-import {initialProducts,categories,company,replacedProductIds} from './catalog';
+import {initialProducts,categories,company,replacedProductIds,vaseReplacementIds} from './catalog';
 import {policies} from './policies';
 import './styles.css';
 import '@fontsource/dm-sans/400.css';
@@ -21,7 +21,7 @@ function Image({p,...props}){return <img src={p.image} alt={p.name} loading="laz
 function App(){
  const [products,setProducts]=useState(initialProducts),[apiError,setApiError]=useState('');
  const [cart,setCart]=useSaved('wj-cart',[]),[wishlist,setWishlist]=useSaved('wj-wishlist',[]);
- useEffect(()=>{const retired=new Set(Object.keys(replacedProductIds));setCart(prev=>prev.filter(item=>!retired.has(item.id)));setWishlist(prev=>prev.filter(id=>!retired.has(id)));},[]);
+ useEffect(()=>{const retired=new Set([...Object.keys(replacedProductIds),...Object.keys(vaseReplacementIds)]);setCart(prev=>prev.filter(item=>!retired.has(item.id)));setWishlist(prev=>prev.filter(id=>!retired.has(id)));},[]);
  const [page,setPage]=useState(location.hash.slice(1)||'home'),[drawer,setDrawer]=useState(false),[mobileMenu,setMobileMenu]=useState(false),[query,setQuery]=useState(''),[searchDraft,setSearchDraft]=useState(''),[category,setCategory]=useState('all'),[sort,setSort]=useState('featured'),[maxPrice,setMaxPrice]=useState(500),[message,setMessage]=useState('');
  const [paymentConfig,setPaymentConfig]=useState({paypal:false,stripe:false});
  const refresh=()=>api('/products').then(p=>{setProducts(p);setCart(prev=>prev.filter(i=>p.some(product=>product.id===i.id&&product.stock>0)).map(i=>({...i,qty:Math.min(i.qty,20,p.find(product=>product.id===i.id).stock)})));setApiError('');}).catch(()=>setApiError('The order service is unavailable. Please start the application server before checkout.'));

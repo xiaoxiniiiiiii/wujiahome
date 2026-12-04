@@ -1,4 +1,4 @@
-import {initialProducts,replacedProductIds} from '../src/catalog.js';
+import {initialProducts,replacedProductIds,vaseReplacementIds} from '../src/catalog.js';
 import {furnitureProducts} from '../src/furniture.js';
 
 // New IDs keep saved carts from silently turning a retired textile into furniture.
@@ -18,5 +18,15 @@ export function migrateCatalog(db){
    if(!db.products.some(p=>p.id===product.id))db.products.push({...product});
   }
   db.furnitureRevision=furnitureRevision;
+ }
+ const vaseRevision='2026-12-04-premium-vases';
+ if(db.vaseRevision!==vaseRevision){
+  for(const [oldId,newId] of Object.entries(vaseReplacementIds)){
+   const index=db.products.findIndex(p=>p.id===oldId);
+   if(index<0)continue;
+   if(db.products.some(p=>p.id===newId))db.products.splice(index,1);
+   else db.products.splice(index,1,{...initialProducts.find(p=>p.id===newId)});
+  }
+  db.vaseRevision=vaseRevision;
  }
 }

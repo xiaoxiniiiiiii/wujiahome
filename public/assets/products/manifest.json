@@ -41,5 +41,9 @@
     "furniture-tall-bath-cabinet",
     "furniture-bamboo-bench",
     "furniture-wall-bath-cabinet"
-  ]
+  ],
+  "vases": {
+    "decor-1": "sculptural-fluted-floor-vase",
+    "decor-2": "smoked-amber-art-glass-vase"
+  }
 }

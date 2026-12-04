@@ -43,3 +43,15 @@ Photorealistic wide 2:1 editorial home furnishings photograph. Warm ivory wall a
 具体主题分别为：灰色软包大床架（不含床垫）、五抽斗柜、奶油色休闲椅、双抽书桌、双门储物柜、六格书柜、玄关长条桌、翻盖储物箱、圆形茶几、双件套嵌套边桌、电视柜、五层展示架、四人餐桌（仅桌）、双把软包餐椅、厨房岛台推车、餐边柜、浴室洗手柜柜体（不含台盆台面）、浴室高柜、竹制浴室凳和壁挂浴室柜。
 
 新增商品初始价格为 $129–$449，均在要求的 $100–$500 内。所有图片需要保持独立、无文字、无品牌；图片用于展示，不是实物规格认证。
+
+## 高价位花瓶升级
+
+原有两款 $49/$39 花瓶替换为 $219 的大型褶纹陶瓷落地花瓶和 $249 的烟熏琥珀艺术玻璃花瓶。使用新编号和独立生成图，避免浏览器仍显示旧图，也避免旧购物车直接变成更高价商品。
+
+使用内置 imagegen 单独生成两张图片，最终路径：`public/assets/products/sculptural-fluted-floor-vase.webp`、`public/assets/products/smoked-amber-art-glass-vase.webp`。
+
+提示词一：A single large sculptural ceramic floor vase, warm ivory matte finish, 24 inches tall, elongated oval silhouette with deeply folded organic vertical pleats twisting gently around the body, subtly asymmetrical narrow opening. A substantial contemporary architectural statement piece. Empty, no flowers.
+
+提示词二：A single large smoked amber art glass vase, 16 inches tall, thick translucent amber-brown glass, asymmetric rounded body, flowing wave-shaped flared rim, broad vertical fluting with realistic light refraction and a substantial solid glass base. Empty, no flowers.
+
+共用条件：one complete centered product, generous margins, plain solid warm off-white studio backdrop, photorealistic materials, soft natural side lighting, three-quarter front view, square image. No other objects, people, plinths, room setting, text, labels, logos, brands, watermarks or graphic gradients.
