@@ -4,12 +4,14 @@ import {randomBytes,scryptSync,timingSafeEqual,createHmac} from 'node:crypto';
 import {mkdirSync,readFileSync,writeFileSync,renameSync,existsSync} from 'node:fs';
 import {dirname} from 'node:path';
 import {initialProducts} from '../src/catalog.js';
+import {migrateCatalog} from './migrate-catalog.mjs';
 dotenv.config({quiet:true});
 const app=express(),port=Number(process.env.PORT||3001);
 const origin=process.env.SITE_ORIGIN||'http://localhost:5173';
 const file=process.env.STORE_PATH||'data/store.json';
 mkdirSync(dirname(file),{recursive:true});
 const db=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):{products:initialProducts,orders:[]};
+migrateCatalog(db);
 function save(){writeFileSync(file+'.tmp',JSON.stringify(db,null,2),'utf8');renameSync(file+'.tmp',file);}
 function confirmPaid(order,status){if(order.paidAt)return;order.status=status;order.paidAt=new Date().toISOString();if(status==='Paid')for(const line of order.items){const product=db.products.find(p=>p.id===line.id);if(product)product.stock=Math.max(0,product.stock-line.qty);}save();}
 save();
@@ -49,7 +51,7 @@ app.get('/api/admin/products',requireAdmin,(req,res)=>res.json(db.products));
 app.get('/api/admin/orders',requireAdmin,(req,res)=>res.json([...db.orders].reverse()));
 app.patch('/api/admin/products/:id',requireAdmin,(req,res)=>{
  const p=db.products.find(p=>p.id===req.params.id);if(!p)return error(res,'Product not found',404);
- const {name,price,stock,active}=req.body;if(typeof name!=='string'||!name.trim()||name.length>120||!Number.isFinite(price)||price<20||price>300||!Number.isInteger(stock)||stock<0||stock>100000||typeof active!=='boolean')return error(res,'Use a name, price $20–$300 and a nonnegative integer stock.');
+ const {name,price,stock,active}=req.body;if(typeof name!=='string'||!name.trim()||name.length>120||!Number.isFinite(price)||price<2||price>500||!Number.isInteger(stock)||stock<0||stock>100000||typeof active!=='boolean')return error(res,'Use a name, price $2–$500 and a nonnegative integer stock.');
  Object.assign(p,{name:name.trim(),price:money(price),stock,active});save();res.json(p);
 });
 app.patch('/api/admin/orders/:id',requireAdmin,(req,res)=>{

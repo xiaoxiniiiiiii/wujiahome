@@ -8,5 +8,16 @@
     "decor",
     "kitchen",
     "bathroom"
-  ]
+  ],
+  "replacements": {
+    "bedding-3": "oak-bedside-table",
+    "bedding-4": "round-storage-ottoman",
+    "organization-1": "bamboo-shoe-rack",
+    "organization-2": "rolling-utility-cart",
+    "organization-3": "oak-entryway-bench",
+    "organization-4": "metal-coat-tree",
+    "bathroom-5": "brass-shower-caddy",
+    "bathroom-6": "pedal-waste-bin",
+    "bathroom-7": "bamboo-bath-tray"
+  }
 }

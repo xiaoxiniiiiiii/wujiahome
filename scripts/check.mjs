@@ -3,12 +3,23 @@ import {spawn} from 'node:child_process';
 import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import sharp from 'sharp';
-import {initialProducts,categories} from '../src/catalog.js';
+import {initialProducts,categories,replacedProductIds} from '../src/catalog.js';
+import {migrateCatalog} from '../server/migrate-catalog.mjs';
 import {policies} from '../src/policies.js';
 assert.equal(initialProducts.length,80);
 assert.equal(policies.terms.sections.length,17);
 for(const c of categories)assert.equal(initialProducts.filter(p=>p.category===c.id).length,16);
-for(const p of initialProducts){assert.ok(p.price>=20&&p.price<=300);assert.ok(existsSync('public'+p.image),p.image);assert.equal((await sharp('public'+p.image).metadata()).format,'webp');}
+for(const p of initialProducts){assert.ok(p.price>=2&&p.price<=500);assert.ok(!/towel|bathrobe/i.test(p.name));assert.ok(existsSync('public'+p.image),p.image);assert.equal((await sharp('public'+p.image).metadata()).format,'webp');}
+const historicalOrder={items:[{id:'bedding-3',name:'Original product',price:38}]};
+const migrationDb={products:[...Object.keys(replacedProductIds).map(id=>({id})),{id:'custom-item',price:88}],orders:[historicalOrder]};
+migrateCatalog(migrationDb);
+assert.equal(migrationDb.products.length,10);
+assert.ok(migrationDb.products.some(p=>p.id==='custom-item'&&p.price===88));
+assert.ok(migrationDb.products.every(p=>!Object.hasOwn(replacedProductIds,p.id)));
+assert.deepEqual(migrationDb.orders,[historicalOrder]);
+migrationDb.products.find(p=>p.id==='oak-bedside-table').price=140;
+migrateCatalog(migrationDb);
+assert.equal(migrationDb.products.find(p=>p.id==='oak-bedside-table').price,140);
 assert.equal((await sharp('public/assets/hero.webp').metadata()).format,'webp');
 assert.ok(!readFileSync('src/styles.css','utf8').includes('gradient('));
 console.log('PASS: 5 categories, 80 mapped WebP images, price range, hero, 17 terms sections, solid colors.');
@@ -24,6 +35,10 @@ try{
  const wrong=await request('/admin/login',{username:'check-admin',password:'wrong'});assert.equal(wrong.status,401);
  const login=await request('/admin/login',{username:'check-admin',password});assert.equal(login.status,200);assert.ok(login.cookie);
  const p=initialProducts[0];
+ for(const price of [2,500,1.99,500.01]){
+  const result=await request('/admin/products/'+p.id,{name:p.name,price,stock:11,active:true},'PATCH',login.cookie);
+  assert.equal(result.status,price>=2&&price<=500?200:400);
+ }
  const patch=await request('/admin/products/'+p.id,{name:p.name,price:95,stock:11,active:true},'PATCH',login.cookie);assert.equal(patch.status,200);
  assert.equal((await request('/products')).data.find(i=>i.id===p.id).price,95);
  const payload={email:'integration@example.invalid',name:'Integration Test',address:'123 Test Street',city:'Test City',region:'CA',postal:'90210',country:'US',method:'paypal',accepted:true,items:[{id:p.id,qty:1,price:.01}]};
